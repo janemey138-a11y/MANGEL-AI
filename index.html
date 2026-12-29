@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MANGEL AI Video Studio">
+<title>MANGEL AI — AI Video Studio</title>
+<style>
+:root{--bg:#080e19;--panel:#111d30;--line:#293b55;--muted:#a9b7ca;--mint:#39d9b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173c46 0,transparent 45%),var(--bg);color:#f5f8fc;font-family:Arial,Tahoma,sans-serif}
+header{height:76px;padding:0 max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #223149;background:#091321eF;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;direction:ltr}.logo span{color:var(--mint)}nav{display:flex;gap:24px;color:#c1ccda;font-size:14px}nav a{color:inherit;text-decoration:none}.login{border:1px solid #40536c;padding:10px 17px;border-radius:11px}
+main{max-width:1120px;margin:auto;padding:62px 22px 45px}.hero{text-align:center;max-width:760px;margin:0 auto 38px}.pill{display:inline-block;color:#7df1d5;background:#12352f;border:1px solid #1c6657;border-radius:40px;padding:8px 14px;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.18;margin:20px 0 12px}.mint{color:var(--mint)}p{color:var(--muted);line-height:1.8}.hero p{font-size:17px}
+.workspace{max-width:850px;margin:auto;padding:23px;background:linear-gradient(145deg,#14233a,#0e1728);border:1px solid var(--line);border-radius:23px;box-shadow:0 24px 70px #0007}
+.tabs{display:flex;gap:9px;margin-bottom:20px}.tab{border:1px solid #344963;background:#17263c;color:#dce7f5;border-radius:10px;padding:11px 16px;cursor:pointer}.tab.active{background:#164c43;border-color:#287e6c;color:#8af5dc}
+label{display:block;margin:15px 0 8px;color:#e3ebf5;font-size:14px}textarea{width:100%;height:120px;background:#091322;border:1px solid #34465f;border-radius:13px;color:white;padding:15px;font:15px Arial;resize:vertical;outline:none}textarea:focus{border-color:var(--mint)}
+.upload{border:1px dashed #4b607a;border-radius:13px;padding:20px;text-align:center;background:#0b1627;color:#c7d2e1;cursor:pointer}.upload input{display:none}.upload small{display:block;color:#8798ae;margin-top:7px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}select{width:100%;padding:13px;background:#0a1525;color:#edf3fb;border:1px solid #34465f;border-radius:11px}
+button.primary{width:100%;margin-top:20px;padding:16px;border:0;border-radius:13px;background:linear-gradient(90deg,#20b58f,#48e0bd);color:#05221b;font-size:16px;font-weight:800;cursor:pointer}
+.notice{font-size:12px;text-align:center;color:#8292a8;margin-top:12px}.preview{display:none;margin-top:14px;max-width:100%;max-height:240px;border-radius:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:40px auto 0;max-width:950px}.feature{padding:20px;border:1px solid #273951;background:#101b2c;border-radius:16px}.feature b{display:block;margin-bottom:7px}.feature p{font-size:13px;margin:0}
+footer{text-align:center;border-top:1px solid #1f2d42;color:#77869b;padding:25px;font-size:12px}
+#status{color:#8af5dc;text-align:center;margin-top:12px;min-height:20px;font-size:13px}
+@media(max-width:680px){nav{display:none}.controls,.features{grid-template-columns:1fr}main{padding:42px 15px}.workspace{padding:16px}.hero p{font-size:15px}}
+</style></head>
+<body>
+<header><div class="logo">MANGEL <span>AI</span></div><nav><a href="#home">کور</a><a href="#studio">ویډیو جوړول</a><a href="#features">ځانګړتیاوې</a></nav><div class="login">MANGEL AI</div></header>
+<main id="home">
+<section class="hero"><span class="pill">AI VIDEO STUDIO</span><h1>خپل خیال په <span class="mint">ویډیو</span> بدل کړه</h1><p>د متن یا عکس له لارې د AI ویډیو جوړولو لپاره خپل نظر ولیکه او د جوړولو تنظیمات وټاکه.</p></section>
+<section class="workspace" id="studio">
+<div class="tabs"><button class="tab active" id="textTab" onclick="setMode('text')">✍️ له متن څخه ویډیو</button><button class="tab" id="imageTab" onclick="setMode('image')">🖼️ له عکس څخه ویډیو</button></div>
+<label for="prompt">د ویډیو تشریح</label><textarea id="prompt" placeholder="مثال: د شپې یو ښکلی ښار، باراني سړکونه او سینمایي څراغونه..."></textarea>
+<div id="uploadArea" style="display:none"><label>خپل عکس پورته کړه</label><label class="upload" for="imageFile">＋ عکس وټاکه<input id="imageFile" type="file" accept="image/*"><small>PNG یا JPG</small></label><img id="preview" class="preview" alt="د پورته شوي عکس مخکتنه"></div>
+<div class="controls"><div><label>د ویډیو بڼه</label><select id="ratio"><option value="16:9">16:9 — افقي</option><option value="9:16">9:16 — عمودي</option><option value="1:1">1:1 — مربع</option></select></div><div><label>کیفیت</label><select id="quality"><option>معیاري</option><option>لوړ کیفیت</option></select></div><div><label>موده</label><select id="duration"><option>۵ ثانیې</option><option>۱۰ ثانیې</option></select></div></div>
+<button class="primary" onclick="startGeneration()">✦ د ویډیو جوړولو غوښتنه</button><div id="status"></div>
+<div class="notice">یادونه: دا د ویب‌سایټ لومړنۍ نسخه ده. د حقیقي ویډیو تولید لپاره باید د AI ویډیو API او سرور ورسره ونښلول شي.</div>
+</section>
+<section class="features" id="features"><div class="feature"><b>✍️ متن څخه ویډیو</b><p>خپل خیال په لیکلو سره د ویډیو لپاره تشریح کړه.</p></div><div class="feature"><b>🖼️ عکس څخه ویډیو</b><p>د عکس پر بنسټ د حرکت لرونکې ویډیو جوړولو انترفېس.</p></div><div class="feature"><b>🌐 څو ژبې</b><p>د پښتو، دري او انګلیسي لپاره د پراختیا وړ جوړښت.</p></div></section>
+</main><footer>© 2026 MANGEL AI · AI Video Studio</footer>
+<script>
+let mode='text';
+function setMode(m){mode=m;document.getElementById('textTab').classList.toggle('active',m==='text');document.getElementById('imageTab').classList.toggle('active',m==='image');document.getElementById('uploadArea').style.display=m==='image'?'block':'none';document.getElementById('status').textContent='';}
+document.getElementById('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.style.display='block';});
+function startGeneration(){const p=document.getElementById('prompt').value.trim();if(!p){document.getElementById('status').textContent='مهرباني وکړئ لومړی د ویډیو تشریح ولیکئ.';return;}if(mode==='image'&&!document.getElementById('imageFile').files.length){document.getElementById('status').textContent='مهرباني وکړئ لومړی یو عکس پورته کړئ.';return;}document.getElementById('status').textContent='ستاسو غوښتنه ثبتولو ته چمتو ده؛ د AI تولیدي خدمت لا نه دی نښلول شوی.';}
+</script></body></html>
